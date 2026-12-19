@@ -2,12 +2,10 @@
   import { interpolateLab } from 'd3-interpolate';
   import { tweened } from 'svelte/motion';
   import { cubicInOut } from 'svelte/easing';
-  import { beforeUpdate } from 'svelte';
+  import { untrack } from 'svelte';
   import { bada55, navy, colorFor, pick } from '../utils';
 
-  export let bar = {};
-  export let stroke = navy;
-  export let val = 0;
+  let { bar = {}, stroke = navy, val = 0 } = $props();
   let current = 0;
   let fade = 'bada55';
 
@@ -16,10 +14,13 @@
     interpolate: interpolateLab,
   });
 
-  const progress = tweened(bar.height ? bar.height : 0, {
-    duration: 1000,
-    easing: cubicInOut,
-  });
+  const progress = tweened(
+    untrack(() => bar.height ?? 0),
+    {
+      duration: 1000,
+      easing: cubicInOut,
+    },
+  );
 
   const checkColor = () => {
     const next = $pick;
@@ -40,7 +41,7 @@
     }
   };
 
-  beforeUpdate(() => {
+  $effect.pre(() => {
     checkPosition();
     checkColor();
   });

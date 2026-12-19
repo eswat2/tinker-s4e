@@ -1,7 +1,13 @@
 <script>
-  export let hex = 'currentColor';
-  export let selected = false;
-  export let size = 24;
+  /**
+   * @typedef {Object} Props
+   * @property {string} [hex]
+   * @property {boolean} [selected]
+   * @property {number} [size]
+   */
+
+  /** @type {Props} */
+  let { hex = 'currentColor', selected = false, size = 24 } = $props();
 </script>
 
 <svg width={size} height={size} viewBox="0 0 24 24">
