@@ -2,7 +2,7 @@
   import ChevronDoubleLeft from '../icons/ChevronDoubleLeft.svelte';
   import Close from '../icons/Close.svelte';
   import Refresh from '../icons/Refresh.svelte';
-  import { actions, count } from '../utils';
+  import { actions, state } from '../utils';
 </script>
 
 <div class="mb-10px mt-3 flex items-center">
@@ -26,7 +26,7 @@
     <ChevronDoubleLeft size={28} />
     <span class="italic">
       click a button...
-      <sup>{$count}</sup>
+      <sup>{state.count}</sup>
     </span>
   </div>
 </div>

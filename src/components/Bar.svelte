@@ -1,20 +1,20 @@
 <script>
   import { interpolateLab } from 'd3-interpolate';
-  import { tweened } from 'svelte/motion';
+  import { Tween } from 'svelte/motion';
   import { cubicInOut } from 'svelte/easing';
   import { untrack } from 'svelte';
-  import { bada55, navy, colorFor, pick } from '../utils';
+  import { bada55, navy, colorFor, state } from '../utils';
 
   let { bar = {}, stroke = navy, val = 0 } = $props();
   let current = 0;
   let fade = 'bada55';
 
-  const fader = tweened(bada55, {
+  const fader = new Tween(bada55, {
     duration: 800,
     interpolate: interpolateLab,
   });
 
-  const progress = tweened(
+  const progress = new Tween(
     untrack(() => bar.height ?? 0),
     {
       duration: 1000,
@@ -23,7 +23,7 @@
   );
 
   const checkColor = () => {
-    const next = $pick;
+    const next = state.pick;
     if (fade !== next) {
       // console.log("-- fade: ", fade, next)
       fade = next;
@@ -49,10 +49,10 @@
 
 <rect
   x="0"
-  y={$progress}
+  y={progress.current}
   width={bar.width}
   height={bar.height}
-  fill={$fader}
+  fill={fader.current}
   {stroke}
   mask={bar.maskUri}
 />
